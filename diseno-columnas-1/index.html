@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño Columnas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link href="https://unpkg.com/tabulator-tables@5.5.2/dist/css/tabulator.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://unpkg.com/tabulator-tables@5.5.2/dist/js/tabulator.min.js"></script>
+
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f1522; }
+        ::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f4c6b; }
+        select option { background-color: #131924; color: #d1d5db; }
+        .tabulator { background-color: #0f1522 !important; border: 1px solid #2d3748 !important; border-radius: 0 !important; color: #ffffff !important; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }
+        .tabulator-header { background-color: #1e2635 !important; border-bottom: 1px solid #2d3748 !important; color: #d1d5db !important; font-weight: bold; }
+        .tabulator-col { background-color: #1e2635 !important; border-right: 1px solid #2d3748 !important; }
+        .tabulator-row { background-color: #0f1522 !important; border-bottom: 1px solid #2d3748 !important; min-height: 30px !important; }
+        .tabulator-row.tabulator-row-even { background-color: #161d2b !important; }
+        .tabulator-cell { border-right: 1px solid #2d3748 !important; padding: 6px !important; color: #ffffff !important; }
+        .tabulator-cell * { color: #ffffff !important; }
+        .tabulator-cell input { color: #ffffff !important; }
+        .tabulator-cell .tabulator-cell-value { color: #ffffff !important; }
+        .tabulator-cell [tabulator-field] { color: #ffffff !important; }
+        .tabulator-footer { background-color: #1e2635 !important; border-top: 1px solid #2d3748 !important; }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { appearance: textfield; -moz-appearance: textfield; }
+    </style>
+</head>
+<body class="bg-[#0f1522] h-screen w-full flex overflow-hidden font-sans text-slate-300 selection:bg-blue-500/30">
+
+    <aside class="w-1/4 h-full bg-[#161d2b] p-6 overflow-y-auto shadow-2xl z-10 flex flex-col border-r border-[#2d3748]">
+        <form action="#" class="space-y-8 flex-1 mt-2">
+            
+            <div class="bg-[#1c2331] rounded-md border border-[#2d3748] shadow-lg">
+                <div class="bg-[#242d3d] px-4 py-3 border-b border-[#2d3748] flex items-center">
+                    <div class="w-1.5 h-1.5 bg-blue-500 mr-2 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Requisitos de Diseño</h3>
+                </div>
+                <div id="in-grid-a" class="grid grid-cols-2 gap-3 p-4"></div>
+            </div>
+
+            <div class="bg-[#1c2331] rounded-md border border-[#2d3748] shadow-lg">
+                <div class="bg-[#242d3d] px-4 py-3 border-b border-[#2d3748] flex items-center">
+                    <div class="w-1.5 h-1.5 bg-blue-500 mr-2 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">INPUT FORCE</h3>
+                </div>
+                <div class="space-y-3 p-4">
+                    <div class="border border-[#2d3748] bg-[#131924] p-3 shadow-inner flex justify-between items-center rounded">
+                        <span class="text-[10px] text-slate-300 font-mono tracking-widest uppercase">Tabla 1</span>
+                        <button type="button" id="btn-fuerzas" onclick="abrirModalFuerzas()" class="bg-[#242d3d] hover:bg-[#2d3748] text-slate-200 px-4 py-1.5 border border-[#2d3748] rounded transition-all font-semibold tracking-wide text-[9px] uppercase"><i class="fas fa-edit mr-1"></i> Ingresar</button>
+                    </div>
+                    <div class="border border-[#2d3748] bg-[#131924] p-3 shadow-inner flex justify-between items-center rounded">
+                        <span class="text-[10px] text-slate-300 font-mono tracking-widest uppercase">Tabla 2</span>
+                        <button type="button" id="btn-sismo" onclick="abrirModalSismo()" class="bg-[#242d3d] hover:bg-[#2d3748] text-slate-200 px-4 py-1.5 border border-[#2d3748] rounded transition-all font-semibold tracking-wide text-[9px] uppercase"><i class="fas fa-edit mr-1"></i> Ingresar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#1c2331] rounded-md border border-[#2d3748] shadow-lg">
+                <div class="bg-[#242d3d] px-4 py-3 border-b border-[#2d3748] flex items-center">
+                    <div class="w-1.5 h-1.5 bg-blue-500 mr-2 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CAPACIDAD A MOMENTO FLECTOR</h3>
+                </div>
+                <div class="space-y-3 p-4">
+                    <div class="border border-[#2d3748] bg-[#131924] p-3 shadow-inner flex justify-between items-center rounded">
+                        <span class="text-[10px] text-slate-300 font-mono tracking-widest uppercase">Reducido</span>
+                        <button type="button" id="btn-flector-Reducido" onclick="abrirModalC('Reducido')" class="bg-[#242d3d] hover:bg-[#2d3748] text-slate-200 px-4 py-1.5 border border-[#2d3748] rounded transition-all font-semibold tracking-wide text-[9px] uppercase"><i class="fas fa-edit mr-1"></i> Ingresar</button>
+                    </div>
+                    <div class="border border-[#2d3748] bg-[#131924] p-3 shadow-inner flex justify-between items-center rounded">
+                        <span class="text-[10px] text-slate-300 font-mono tracking-widest uppercase">Nominal</span>
+                        <button type="button" id="btn-flector-Nominal" onclick="abrirModalC('Nominal')" class="bg-[#242d3d] hover:bg-[#2d3748] text-slate-200 px-4 py-1.5 border border-[#2d3748] rounded transition-all font-semibold tracking-wide text-[9px] uppercase"><i class="fas fa-edit mr-1"></i> Ingresar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#1c2331] rounded-md border border-[#2d3748] shadow-lg">
+                <div class="bg-[#242d3d] px-4 py-3 border-b border-[#2d3748] flex items-center">
+                    <div class="w-1.5 h-1.5 bg-blue-500 mr-2 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CAPACIDAD A CORTANTE</h3>
+                </div>
+                <div id="in-grid-d" class="grid grid-cols-2 gap-3 p-4"></div>
+            </div>
+        </form>
+    </aside>
+
+    <main class="w-3/4 h-full p-6 overflow-y-auto bg-[#121823] relative">
+        <div class="space-y-8 relative z-10 mt-2">
+
+            <div class="bg-[#1c2331] rounded-md border border-[#2d3748] shadow-lg relative border-l-4 border-l-blue-500">
+                <div class="bg-[#242d3d] px-4 py-3 border-b border-[#2d3748] flex items-center">
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">REQUISITOS DE DISEÑO</h3>
+                </div>
+                <div id="out-grid-a" class="w-full"></div>
+            </div>
+
+            <div class="bg-[#1c2331] rounded-md border border-[#2d3748] shadow-lg relative border-l-4 border-l-blue-500">
+                <div class="bg-[#242d3d] px-4 py-3 border-b border-[#2d3748] flex items-center">
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">OUTPUT FORCE</h3>
+                </div>
+                <div class="w-full">
+                    <div id="tabulator-salida" class="w-full"></div>
+                </div>
+            </div>
+
+            <div class="bg-[#1c2331] rounded-md border border-[#2d3748] shadow-lg relative border-l-4 border-l-blue-500">
+                <div class="bg-[#242d3d] px-4 py-3 border-b border-[#2d3748] flex items-center">
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CAPACIDAD A MOMENTO FLECTOR</h3>
+                </div>
+                <div class="space-y-10 p-4">
+                    <div>
+                        <h4 class="text-[10px] font-bold text-slate-300 uppercase tracking-widest mb-3 flex items-center">OUTPUT DI REDUCIDO</h4>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-2/5">
+                                <div id="tabulator-salida-reducida" class="w-full"></div>
+                            </div>
+                            <div class="w-full md:w-3/5 flex flex-col gap-4">
+                                <div class="border border-[#2d3748] bg-[#0f1522] relative bg-[size:20px_20px] [background-image:linear-gradient(to_right,#1e2635_1px,transparent_1px),linear-gradient(to_bottom,#1e2635_1px,transparent_1px)] [&_.js-plotly-plot]:!w-full [&_.js-plotly-plot]:!h-full [&_.plotly]:!w-full [&_.plotly]:!h-full flex-1" id="chart-red-1"></div>
+                                <div class="border border-[#2d3748] bg-[#0f1522] relative bg-[size:20px_20px] [background-image:linear-gradient(to_right,#1e2635_1px,transparent_1px),linear-gradient(to_bottom,#1e2635_1px,transparent_1px)] [&_.js-plotly-plot]:!w-full [&_.js-plotly-plot]:!h-full [&_.plotly]:!w-full [&_.plotly]:!h-full flex-1" id="chart-red-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-[#2d3748]/50"></div>
+                    <div>
+                        <h4 class="text-[10px] font-bold text-slate-300 uppercase tracking-widest mb-3 flex items-center">OUTPUT DI NOMINAL</h4>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-2/5">
+                                <div id="tabulator-salida-nominal" class="w-full"></div>
+                            </div>
+                            <div class="w-full md:w-3/5 flex flex-col gap-4">
+                                <div class="border border-[#2d3748] bg-[#0f1522] relative bg-[size:20px_20px] [background-image:linear-gradient(to_right,#1e2635_1px,transparent_1px),linear-gradient(to_bottom,#1e2635_1px,transparent_1px)] [&_.js-plotly-plot]:!w-full [&_.js-plotly-plot]:!h-full [&_.plotly]:!w-full [&_.plotly]:!h-full flex-1" id="chart-nom-1"></div>
+                                <div class="border border-[#2d3748] bg-[#0f1522] relative bg-[size:20px_20px] [background-image:linear-gradient(to_right,#1e2635_1px,transparent_1px),linear-gradient(to_bottom,#1e2635_1px,transparent_1px)] [&_.js-plotly-plot]:!w-full [&_.js-plotly-plot]:!h-full [&_.plotly]:!w-full [&_.plotly]:!h-full flex-1" id="chart-nom-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#1c2331] rounded-md border border-[#2d3748] shadow-lg relative border-l-4 border-l-blue-500">
+                <div class="bg-[#242d3d] px-4 py-3 border-b border-[#2d3748] flex items-center">
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CAPACIDAD A CORTANTE</h3>
+                </div>
+                <div id="out-grid-d" class="w-full"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modal-fuerzas" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1522]/90 backdrop-blur-md hidden">
+        <div class="bg-[#1c2331] border border-[#2d3748] shadow-2xl w-11/12 max-w-5xl flex flex-col rounded-md">
+            <div class="flex justify-between items-center p-4 border-b border-[#2d3748] bg-[#242d3d]">
+                <h2 class="text-xs font-bold text-slate-100 uppercase tracking-widest"><i class="fas fa-table text-blue-500 mr-2"></i> INPUT FORCE - TABLA 1</h2>
+                <button type="button" onclick="cerrarModalFuerzas()" class="text-slate-500 hover:text-white transition"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-4 bg-[#0f1522]">
+                <div id="tabulator-ingreso" class="h-96 w-full"></div>
+            </div>
+            <div class="flex justify-between items-center p-4 border-t border-[#2d3748] bg-[#242d3d]">
+                <button type="button" onclick="limpiarTabla()" class="text-xs text-red-500 hover:text-red-400 underline uppercase tracking-widest font-semibold">Limpiar Datos</button>
+                <div class="flex gap-3">
+                    <button type="button" onclick="cerrarModalFuerzas()" class="px-5 py-2 border border-[#2d3748] text-slate-300 text-xs hover:bg-[#2d3748] transition uppercase tracking-widest font-semibold rounded">Cancelar</button>
+                    <button type="button" onclick="guardarFuerzas()" class="px-5 py-2 border border-blue-500 bg-blue-600 text-white text-xs hover:bg-blue-500 transition shadow-[0_0_10px_rgba(37,99,235,0.3)] uppercase tracking-widest font-semibold rounded">Guardar y Aplicar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-flector" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1522]/90 backdrop-blur-md hidden">
+        <div class="bg-[#1c2331] border border-[#2d3748] shadow-2xl w-11/12 max-w-4xl flex flex-col rounded-md">
+            <div class="flex justify-between items-center p-4 border-b border-[#2d3748] bg-[#242d3d]">
+                <h2 class="text-xs font-bold text-slate-100 uppercase tracking-widest" id="titulo-modal-flector"><i class="fas fa-layer-group text-slate-400 mr-2"></i> INPUT DI</h2>
+                <button type="button" onclick="cerrarModalC()" class="text-slate-500 hover:text-white transition"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-4 bg-[#0f1522] space-y-4">
+                <div class="flex justify-between items-center bg-[#242d3d] p-3 border border-[#2d3748] rounded">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-[10px] font-mono text-slate-400 uppercase">Vista Actual (11 Puntos):</span>
+                        <div class="flex items-center space-x-2">
+                            <button type="button" onclick="cambiarCurva(-1)" class="bg-[#1c2331] hover:bg-[#2d3748] text-slate-300 px-3 py-1 border border-[#2d3748] text-xs transition rounded"><i class="fas fa-chevron-left"></i></button>
+                            <span id="texto-curva-actual" class="text-[10px] font-mono font-bold text-slate-200">CURVA 1 DE 24</span>
+                            <button type="button" onclick="cambiarCurva(1)" class="bg-[#1c2331] hover:bg-[#2d3748] text-slate-300 px-3 py-1 border border-[#2d3748] text-xs transition rounded"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div id="tabulator-flector-ingreso" class="w-full"></div>
+            </div>
+            <div class="flex justify-between items-center p-4 border-t border-[#2d3748] bg-[#242d3d]">
+                <button type="button" onclick="limpiarFlector()" class="text-xs text-red-500 hover:text-red-400 underline uppercase tracking-widest font-semibold">Limpiar Datos</button>
+                <div class="flex gap-3">
+                    <button type="button" onclick="cerrarModalC()" class="px-5 py-2 border border-[#2d3748] text-slate-300 text-xs hover:bg-[#2d3748] transition uppercase tracking-widest font-semibold rounded">Cancelar</button>
+                    <button type="button" onclick="guardarFlector()" class="px-5 py-2 border border-blue-500 bg-blue-600 text-white text-xs hover:bg-blue-500 transition shadow-[0_0_10px_rgba(37,99,235,0.3)] uppercase tracking-widest font-semibold rounded">Guardar Tabla</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-sismo" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1522]/90 backdrop-blur-md hidden">
+        <div class="bg-[#1c2331] border border-[#2d3748] shadow-2xl w-11/12 max-w-5xl flex flex-col rounded-md">
+            <div class="flex justify-between items-center p-4 border-b border-[#2d3748] bg-[#242d3d]">
+                <h2 class="text-xs font-bold text-slate-100 uppercase tracking-widest"><i class="fas fa-bolt text-blue-500 mr-2"></i> INPUT FORCE - TABLA 2</h2>
+                <button type="button" onclick="cerrarModalSismo()" class="text-slate-500 hover:text-white transition"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-4 bg-[#0f1522]">
+                <div id="tabulator-sismo-ingreso" class="w-full"></div>
+            </div>
+            <div class="flex justify-between items-center p-4 border-t border-[#2d3748] bg-[#242d3d]">
+                <button type="button" onclick="limpiarSismo()" class="text-xs text-red-500 hover:text-red-400 underline uppercase tracking-widest font-semibold">Limpiar Datos</button>
+                <div class="flex gap-3">
+                    <button type="button" onclick="cerrarModalSismo()" class="px-5 py-2 border border-[#2d3748] text-slate-300 text-xs hover:bg-[#2d3748] transition uppercase tracking-widest font-semibold rounded">Cancelar</button>
+                    <button type="button" onclick="guardarSismo()" class="px-5 py-2 border border-blue-500 bg-blue-600 text-white text-xs hover:bg-blue-500 transition shadow-[0_0_10px_rgba(37,99,235,0.3)] uppercase tracking-widest font-semibold rounded">Guardar y Aplicar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
